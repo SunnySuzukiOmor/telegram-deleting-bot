@@ -16,7 +16,9 @@ from telegram.ext import (
 BOT_TOKEN = "9095075904:AAE-SnDLoSWeL5BoN8RmacLIYd430zdio5g"
 CHAT_ID = int(os.environ.get("CHAT_ID", "-1002955101258"))
 THREAD_ID = int(os.environ.get("THREAD_ID", "79336"))
-TTL_SECONDS = 24 * 60 * 60
+MSK = timezone(timedelta(hours=3))
+RESET_HOUR = 6
+RESET_MINUTE = 0
 CHECK_INTERVAL = 60
 
 
@@ -53,8 +55,19 @@ def db_add(chat_id: int, message_id: int, ts: int) -> None:
         )
 
 
+def last_reset_ts() -> int:
+    """Время последнего 06:00 по Москве (в секундах)."""
+    now = datetime.now(MSK)
+    reset = now.replace(
+        hour=RESET_HOUR, minute=RESET_MINUTE, second=0, microsecond=0
+    )
+    if now < reset:
+        reset -= timedelta(days=1)
+    return int(reset.timestamp())
+
+
 def db_expired(limit: int = 100):
-    cutoff = int(time.time()) - TTL_SECONDS
+    cutoff = last_reset_ts()
     with sqlite3.connect(DB_PATH) as con:
         return con.execute(
             "SELECT chat_id, message_id FROM messages "
