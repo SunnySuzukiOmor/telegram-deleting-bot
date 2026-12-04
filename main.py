@@ -18,7 +18,7 @@ BOT_TOKEN = "9095075904:AAE-SnDLoSWeL5BoN8RmacLIYd430zdio5g"
 CHAT_ID = int(os.environ.get("CHAT_ID", "-1002955101258"))
 THREAD_ID = int(os.environ.get("THREAD_ID", "79336"))
 MSK = timezone(timedelta(hours=3))
-RESET_HOUR = 6
+RESET_HOUR = 8
 RESET_MINUTE = 0
 CHECK_INTERVAL = 60
 
