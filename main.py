@@ -33,6 +33,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s", level=logging.INFO
 )
 log = logging.getLogger("cleaner")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def db_init() -> None:
